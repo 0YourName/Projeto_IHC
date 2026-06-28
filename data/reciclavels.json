@@ -1,0 +1,68 @@
+[
+  {
+    "id": "pilhas_baterias",
+    "nome": "Pilhas e Baterias",
+    "nome_tecnico": "Acumuladores portáteis de energia",
+    "icone": "🔋",
+    "descricao": "Pilhas de controle remoto, baterias de brinquedos, baterias de relógio e pilhas recarregáveis.",
+    "perigos": "Contém metais pesados altamente poluentes como cádmio, chumbo e mercúrio, que causam danos neurológicos graves e contaminam o lençol freático.",
+    "analogia_impacto": "Reciclar 1 única pilha comum evita a contaminação de até 20.000 litros de água.",
+    "dica_descarte": "Nunca abra ou amasse pilhas. Guarde-as em um pote plástico seco e fechado até levá-las a um ecoponto. Não misture com o lixo úmido ou papelão.",
+    "comparativo_ciclo": "Enquanto uma garrafa pet de refrigerante pode ser reciclada para virar outra garrafa ou tecido sintético, uma pilha descartada incorretamente vaza ácido tóxico que inutiliza toneladas de outros materiais recicláveis ao redor."
+  },
+  {
+    "id": "celulares_tablets",
+    "nome": "Celulares e Tablets",
+    "nome_tecnico": "Equipamentos de informática e telecomunicações",
+    "icone": "📱",
+    "descricao": "Celulares antigos, smartphones quebrados, tablets, e-readers e baterias inchadas ou antigas de celulares.",
+    "perigos": "As baterias de íon-lítio podem sofrer curto-circuito e pegar fogo se forem prensadas nos caminhões de lixo comum, além de liberarem gases altamente tóxicos.",
+    "analogia_impacto": "Reciclar 1 celular recupera cerca de 9g de cobre, 0.25g de prata e pequenas frações de ouro, evitando a mineração destrutiva de novos recursos.",
+    "dica_descarte": "Antes de descartar, realize a restauração de fábrica para apagar seus dados pessoais. Remova o chip de operadora e cartões de memória.",
+    "comparativo_ciclo": "Os celulares contêm plásticos nobres e metais preciosos. Se jogados no lixo comum, perdem-se materiais valiosos que poderiam retornar ao ciclo produtivo, exigindo mais mineração degradante na natureza."
+  },
+  {
+    "id": "carregadores_cabos",
+    "nome": "Carregadores, Cabos e Fones",
+    "nome_tecnico": "Fios de cobre revestidos e adaptadores de tensão",
+    "icone": "🔌",
+    "descricao": "Carregadores de celular, cabos USB, fones de ouvido, extensões elétricas e cabos de rede de computadores.",
+    "perigos": "O plástico que reveste os cabos (PVC) demora centenas de anos para se decompor e, se queimado incorretamente, libera cloro gasoso nocivo à saúde respiratória.",
+    "analogia_impacto": "O cobre recuperado de 10 carregadores antigos pode ser 100% fundido e reutilizado na fiação elétrica de novas residências sem perda de qualidade.",
+    "dica_descarte": "Enrole os cabos de forma organizada para que não se enrosquem e quebrem antes de chegar ao centro de triagem. Junte-os em sacos separados.",
+    "comparativo_ciclo": "Fios e cabos elétricos possuem plástico PVC e cobre. No lixo comum, enrolam-se em esteiras de triagem quebrando máquinas de reciclagem e paralisando cooperativas inteiras."
+  },
+  {
+    "id": "pequenos_eletrodomesticos",
+    "nome": "Secadores, Liquidificadores e Teclados",
+    "nome_tecnico": "Eletroportáteis de pequeno porte",
+    "icone": "🔌⚙️",
+    "descricao": "Liquidificadores quebrados, secadores de cabelo, batedeiras, teclados de computador, mouses, torradeiras e ferros de passar.",
+    "perigos": "Possuem motores internos com óleos lubrificantes residuais e carcaças de plástico que fragmentam-se em microplásticos que contaminam animais silvestres.",
+    "analogia_impacto": "Reciclar a carcaça plástica e o motor de um liquidificador economiza energia suficiente para manter uma lâmpada LED ligada por 45 dias seguidos.",
+    "dica_descarte": "Limpe resíduos de alimentos de liquidificadores e batedeiras antes do descarte para evitar mau cheiro e atração de insetos nos pontos de coleta.",
+    "comparativo_ciclo": "Estes aparelhos misturam plástico rígido, metal e placas de circuito. Separados, geram emprego e renda em cooperativas; jogados no aterro comum, geram montanhas de lixo eterno."
+  },
+  {
+    "id": "computadores_monitores",
+    "nome": "Computadores e Monitores",
+    "nome_tecnico": "Monitores CRT/LCD e unidades de processamento",
+    "icone": "💻",
+    "descricao": "Gabinetes de computador (CPUs), notebooks antigos, monitores de tubo (CRT), telas de LED/LCD e placas de circuito impresso.",
+    "perigos": "Monitores antigos de tubo contêm até 3kg de chumbo puro na tela de vidro. Se a tela quebrar no lixo comum, chumbo é absorvido pelas plantas e animais.",
+    "analogia_impacto": "A reciclagem de 1 notebook antigo evita a emissão de aproximadamente 45kg de gás carbônico (CO2) na atmosfera.",
+    "dica_descarte": "Se o computador ainda funcionar, considere doá-lo para escolas públicas ou projetos de inclusão social. Se estiver quebrado, entregue-o completo no ecoponto.",
+    "comparativo_ciclo": "As placas de circuito desses aparelhos têm a maior concentração de metais nobres da indústria de reciclagem. Descartá-los incorretamente é jogar fora recursos financeiros que financiam a própria coleta seletiva urbana."
+  },
+  {
+    "id": "lampadas_eletronicas",
+    "nome": "Lâmpadas Fluorescentes",
+    "nome_tecnico": "Lâmpadas de descarga contendo vapor de mercúrio",
+    "icone": "💡",
+    "descricao": "Lâmpadas fluorescentes compactas (espirais) e tubulares de escritórios.",
+    "perigos": "Contêm vapor de mercúrio altamente volátil. Se quebrarem, o mercúrio é respirado pelas pessoas e contamina de forma irreversível os rios locais.",
+    "analogia_impacto": "A reciclagem correta de uma única lâmpada impede o vapor de mercúrio de tornar imprópria para o consumo humano 15.000 litros de água.",
+    "dica_descarte": "Embale lâmpadas usadas em caixas de papelão ou plástico bolha para que não quebrem no transporte. Se quebrar, ventile o quarto imediatamente e recolha os cacos com luvas.",
+    "comparativo_ciclo": "Lâmpadas comuns de vidro não podem ser recicladas junto com garrafas de vidro comuns, pois o vidro das lâmpadas possui aditivos químicos diferentes e vapor químico perigoso."
+  }
+]

@@ -1,0 +1,110 @@
+[
+  {
+    "id": "ecoponto_centro",
+    "nome": "Ecoponto Central Verde",
+    "bairro": "Centro",
+    "endereco": "Avenida Rio Branco, 1420 - Centro, Rio de Janeiro - RJ",
+    "telefone": "(21) 2220-4050",
+    "coordenadas": {
+      "lat": -22.9035,
+      "lng": -43.1789
+    },
+    "funcionamento_texto": "Segunda a Sexta: 08:00 às 19:00 | Sábado: 08:00 às 14:00",
+    "regras_horario": {
+      "dias_uteis": { "abertura": "08:00", "fechamento": "19:00" },
+      "sabado": { "abertura": "08:00", "fechamento": "14:00" },
+      "domingo": null
+    },
+    "residuos_aceitos": ["pilhas_baterias", "celulares_tablets", "carregadores_cabos", "pequenos_eletrodomesticos", "computadores_monitores"]
+  },
+  {
+    "id": "ecoponto_copacabana",
+    "nome": "Ecoponto Copacabana Sustentável",
+    "bairro": "Copacabana",
+    "endereco": "Rua Figueiredo de Magalhães, 580 - Copacabana, Rio de Janeiro - RJ",
+    "telefone": "(21) 3209-1234",
+    "coordenadas": {
+      "lat": -22.9698,
+      "lng": -43.1884
+    },
+    "funcionamento_texto": "Segunda a Sexta: 08:00 às 18:00 | Sábado: 08:00 às 16:00",
+    "regras_horario": {
+      "dias_uteis": { "abertura": "08:00", "fechamento": "18:00" },
+      "sabado": { "abertura": "08:00", "fechamento": "16:00" },
+      "domingo": null
+    },
+    "residuos_aceitos": ["pilhas_baterias", "celulares_tablets", "carregadores_cabos", "lampadas_eletronicas"]
+  },
+  {
+    "id": "ecoponto_tijuca",
+    "nome": "Ecoponto Tijuca Ecológica",
+    "bairro": "Tijuca",
+    "endereco": "Rua Conde de Bonfim, 340 - Tijuca, Rio de Janeiro - RJ",
+    "telefone": "(21) 2568-9876",
+    "coordenadas": {
+      "lat": -22.9234,
+      "lng": -43.2356
+    },
+    "funcionamento_texto": "Segunda a Sexta: 08:00 às 20:00 | Sábado: 09:00 às 13:00",
+    "regras_horario": {
+      "dias_uteis": { "abertura": "08:00", "fechamento": "20:00" },
+      "sabado": { "abertura": "09:00", "fechamento": "13:00" },
+      "domingo": null
+    },
+    "residuos_aceitos": ["pilhas_baterias", "celulares_tablets", "carregadores_cabos", "pequenos_eletrodomesticos", "computadores_monitores", "lampadas_eletronicas"]
+  },
+  {
+    "id": "ecoponto_meier",
+    "nome": "Recicla Méier",
+    "bairro": "Méier",
+    "endereco": "Rua Dias da Cruz, 255 - Méier, Rio de Janeiro - RJ",
+    "telefone": "(21) 2599-3040",
+    "coordenadas": {
+      "lat": -22.9022,
+      "lng": -43.2811
+    },
+    "funcionamento_texto": "Segunda a Sexta: 08:00 às 15:30",
+    "regras_horario": {
+      "dias_uteis": { "abertura": "08:00", "fechamento": "15:30" },
+      "sabado": null,
+      "domingo": null
+    },
+    "residuos_aceitos": ["pilhas_baterias", "celulares_tablets", "carregadores_cabos", "lampadas_eletronicas"]
+  },
+  {
+    "id": "ecoponto_botafogo",
+    "nome": "Ecoponto Botafogo Verde",
+    "bairro": "Botafogo",
+    "endereco": "Rua Voluntários da Pátria, 120 - Botafogo, Rio de Janeiro - RJ",
+    "telefone": "(21) 3254-8899",
+    "coordenadas": {
+      "lat": -22.9519,
+      "lng": -43.1899
+    },
+    "funcionamento_texto": "Segunda a Sexta: 07:00 às 21:00 | Sábado: 08:00 às 18:00 | Domingo: 09:00 às 13:00",
+    "regras_horario": {
+      "dias_uteis": { "abertura": "07:00", "fechamento": "21:00" },
+      "sabado": { "abertura": "08:00", "fechamento": "18:00" },
+      "domingo": { "abertura": "09:00", "fechamento": "13:00" }
+    },
+    "residuos_aceitos": ["pilhas_baterias", "celulares_tablets", "carregadores_cabos", "pequenos_eletrodomesticos", "computadores_monitores", "lampadas_eletronicas"]
+  },
+  {
+    "id": "ecoponto_barra",
+    "nome": "Ecoponto Barra da Tijuca - Recicla Barra",
+    "bairro": "Barra da Tijuca",
+    "endereco": "Avenida das Américas, 5000 - Barra da Tijuca, Rio de Janeiro - RJ",
+    "telefone": "(21) 2430-1111",
+    "coordenadas": {
+      "lat": -23.0003,
+      "lng": -43.3412
+    },
+    "funcionamento_texto": "Segunda a Sexta: 09:00 às 16:00 | Sábado: 09:00 às 12:00",
+    "regras_horario": {
+      "dias_uteis": { "abertura": "09:00", "fechamento": "16:00" },
+      "sabado": { "abertura": "09:00", "fechamento": "12:00" },
+      "domingo": null
+    },
+    "residuos_aceitos": ["pilhas_baterias", "celulares_tablets", "carregadores_cabos", "pequenos_eletrodomesticos"]
+  }
+]

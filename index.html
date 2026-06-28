@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EcoLixo Eletrônico - Descarte Inteligente e Logística Reversa</title>
+  
+  <!-- SEO Meta Tags -->
+  <meta name="description" content="Plataforma acadêmica interativa voltada para a logística reversa de REEE. Localize pontos de coleta por bairro ou voz, consulte o catálogo de contaminação química e simule o impacto ambiental das suas doações de lixo eletrônico.">
+  <meta name="keywords" content="lixo eletronico, ecopontos rio de janeiro, descarte de baterias, preservacao ambiental, ihc, ihd, logistica reversa, reee">
+  <meta name="author" content="Interface Ambiental">
+  
+  <!-- Leaflet CSS for Maps -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
+  
+  <!-- CSS Stylesheets -->
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/components.css">
+</head>
+<body>
+
+  <!-- NAVBAR COM ARIA-ROLES -->
+  <header class="navbar" role="banner">
+    <div class="container navbar-container">
+      <a href="#" class="logo" aria-label="Ir para a página inicial do EcoLixo Eletrônico" style="display: flex; align-items: center; gap: 0.75rem;">
+        <img src="images/logo.png" alt="Logo de uma folha verde com circuitos eletrônicos integrados" style="height: 40px; width: 40px; object-fit: contain; border-radius: var(--rounded);">
+        <span>EcoLixo Eletrônico</span>
+      </a>
+      <nav role="navigation" aria-label="Menu principal">
+        <a href="#search-section" class="btn btn-outline btn-sm" style="font-size: var(--text-sm); padding: 0.5rem 1rem; border-radius: var(--rounded-md);">
+          📍 Encontrar Ecoponto
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main role="main">
+    
+    <!-- HERO BANNER -->
+    <section class="hero">
+      <div class="container" style="display: flex; flex-direction: column; align-items: center;">
+        <h1>Descarte Inteligente de Lixo Eletrônico</h1>
+        <p>
+          Transformando dados ambientais complexos em ações simples do seu dia a dia. Descubra onde e como descartar cabos, pilhas e aparelhos eletrônicos sem contaminar a cidade.
+        </p>
+        <div style="display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap; margin-bottom: 2rem;">
+          <a href="#search-section" class="btn btn-primary">🔍 Buscar Pontos de Coleta</a>
+          <a href="#catalog-section" class="btn btn-secondary">🔋 Ver Catálogo de Resíduos</a>
+        </div>
+        <img src="images/banner.png" alt="Painel digital moderno mostrando a importância da reciclagem de materiais eletrônicos" style="width: 100%; max-width: 800px; height: auto; border-radius: var(--rounded-xl); box-shadow: var(--shadow-lg); border: 1px solid var(--green-200); margin-top: 1rem;">
+      </div>
+    </section>
+
+    <!-- SEÇÃO DE BUSCA E VOZ (Dona Lurdes - US01) -->
+    <section id="search-section" class="app-section">
+      <div class="container">
+        <div class="section-header">
+          <h2>1. Buscar Ecopontos por Bairro</h2>
+          <p>Digite o nome do seu bairro ou clique no microfone para falar de forma simples (Acessibilidade).</p>
+        </div>
+        
+        <div class="search-container">
+          <div class="search-controls">
+            <div class="input-voice-wrapper">
+              <input type="text" id="search-input" placeholder="Ex: Centro, Copacabana, Tijuca, Méier, Botafogo, Barra..." aria-label="Digite o nome do seu bairro para pesquisar pontos de coleta">
+              <button id="mic-btn" class="btn-mic" aria-label="Pesquisar por comando de voz usando o microfone" title="Clique para falar">
+                🎙️
+              </button>
+            </div>
+            <button id="search-btn" class="btn-primary" aria-label="Executar busca de ecopontos">
+              Buscar
+            </button>
+          </div>
+          
+          <!-- Feedback de Voz -->
+          <div id="voice-status" class="voice-status" aria-live="polite">
+            <div class="voice-dot" aria-hidden="true"></div>
+            <span id="voice-transcript">Ouvindo... Fale o nome do seu bairro.</span>
+          </div>
+        </div>
+
+        <div class="results-list" id="results-list" role="region" aria-label="Lista de pontos de coleta encontrados">
+          <!-- Ecopontos serão renderizados dinamicamente via JavaScript -->
+        </div>
+      </div>
+    </section>
+
+    <!-- SEÇÃO DE MAPA E FILTROS DE HORÁRIO (Carlos - US03) -->
+    <section id="map-section" class="app-section" style="background-color: var(--slate-100);">
+      <div class="container">
+        <div class="section-header">
+          <h2>2. Mapa de Coleta e Horários</h2>
+          <p>Use os filtros rápidos abaixo para ajustar o mapa à sua rotina pós-expediente.</p>
+        </div>
+
+        <div class="filter-bar">
+          <span style="font-weight: 700; color: var(--slate-700); font-size: var(--text-sm);">Filtros Rápidos:</span>
+          <button id="filter-aberto-agora" class="filter-btn" aria-pressed="false">
+            🟢 Aberto Agora
+          </button>
+          <button id="filter-apos-16h" class="filter-btn" aria-pressed="false" title="Filtrar ecopontos abertos após as 16h em dias úteis">
+            ⏱️ Aberto após as 16:00h (Pós-Trabalho)
+          </button>
+        </div>
+
+        <div class="map-layout">
+          <!-- Leaflet Map Element -->
+          <div id="map-container" class="map-container" role="application" aria-label="Mapa de ecopontos interativo">
+            <!-- Renderizado via JS -->
+          </div>
+
+          <!-- Mini Painel Informativo Lateral -->
+          <div class="flex flex-col gap-4">
+            <div style="background-color: white; padding: 1.5rem; border-radius: var(--rounded-xl); border: 1px solid var(--slate-200); box-shadow: var(--shadow);">
+              <h3 style="color: var(--green-800); font-size: var(--text-lg); margin-bottom: 0.5rem;">Como Funciona o Mapa?</h3>
+              <p style="font-size: var(--text-sm); line-height: 1.5; color: var(--slate-600); margin-bottom: 0.75rem;">
+                Os marcadores no mapa indicam a situação de funcionamento em tempo real:
+              </p>
+              <ul style="list-style: none; display: flex; flex-direction: column; gap: 0.5rem; font-size: var(--text-sm); color: var(--slate-700);">
+                <li style="display: flex; align-items: center; gap: 0.5rem;">
+                  <span style="display: inline-block; width: 12px; height: 12px; background-color: #22c55e; border-radius: 50%;"></span>
+                  <strong>Verde:</strong> Ponto Aberto para descarte agora.
+                </li>
+                <li style="display: flex; align-items: center; gap: 0.5rem;">
+                  <span style="display: inline-block; width: 12px; height: 12px; background-color: #ef4444; border-radius: 50%;"></span>
+                  <strong>Vermelho:</strong> Ponto Fechado no horário atual.
+                </li>
+              </ul>
+              <p style="font-size: var(--text-xs); color: var(--slate-400); margin-top: 1rem;">
+                *Os cálculos baseiam-se no relógio do seu computador/celular.
+              </p>
+            </div>
+            
+            <div style="background-color: white; padding: 1.5rem; border-radius: var(--rounded-xl); border: 1px solid var(--slate-200); box-shadow: var(--shadow);">
+              <h3 style="color: var(--slate-900); font-size: var(--text-lg); margin-bottom: 0.5rem;">Dica IHC</h3>
+              <p style="font-size: var(--text-sm); line-height: 1.5; color: var(--slate-600); margin-bottom: 0;">
+                Para evitar desperdício de tempo e deslocamento inútil à noite, os botões aplicam filtros que mostram apenas os ecopontos com fechamento estendido.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SEÇÃO DO CATÁLOGO VISUAL DE RESÍDUOS (Dona Lurdes - US02) -->
+    <section id="catalog-section" class="app-section">
+      <div class="container">
+        <div class="section-header">
+          <h2>3. O que posso descartar? (Catálogo Visual)</h2>
+          <p>Selecione um tipo de resíduo abaixo para ver seus riscos ambientais ocultos e qual o impacto direto de sua reciclagem.</p>
+        </div>
+
+        <div class="catalog-grid" id="catalog-grid">
+          <!-- Catálogo preenchido por javascript via reciclavels.json -->
+        </div>
+      </div>
+    </section>
+
+    <!-- SEÇÃO DE ALERTA DE CONTAMINAÇÃO CRUZADA (Carlos - US04) -->
+    <section id="contamination-section" class="app-section" style="background-color: var(--slate-50);">
+      <div class="container">
+        <div class="section-header">
+          <h2>4. Perigo de Contaminação Cruzada</h2>
+          <p>Entenda o porquê de nunca misturar aparelhos eletrônicos e cabos com a sua reciclagem normal de plásticos ou papel.</p>
+        </div>
+
+        <div class="contrast-alert">
+          <div class="contrast-split">
+            <!-- Descarte Incorreto -->
+            <div class="contrast-side wrong">
+              <div class="contrast-header">
+                <span style="font-size: var(--text-xl);">🚫</span>
+                <span class="contrast-title">Mistura Incorreta no Lixo Comum</span>
+                <span class="contrast-badge">ERRADO</span>
+              </div>
+              <ul class="contrast-list">
+                <li>
+                  <strong>Baterias que quebram:</strong> No caminhão de lixo, cabos e baterias amassam, vazando produtos químicos que inviabilizam a reciclagem do papelão e do vidro ao redor.
+                </li>
+                <li>
+                  <strong>Perigo de Incêndio:</strong> A fricção mecânica pode fazer baterias de lítio explodirem nos galpões de triagem tradicionais.
+                </li>
+                <li>
+                  <strong>Resíduo Tóxico Eterno:</strong> Metais pesados de eletrônicos chegam aos aterros sanitários e penetram na água subterrânea da cidade.
+                </li>
+              </ul>
+            </div>
+
+            <!-- Descarte Correto -->
+            <div class="contrast-side right">
+              <div class="contrast-header">
+                <span style="font-size: var(--text-xl);">🌱</span>
+                <span class="contrast-title">Logística Reversa Separada</span>
+                <span class="contrast-badge">CORRETO</span>
+              </div>
+              <ul class="contrast-list">
+                <li>
+                  <strong>Desmonte Especializado:</strong> Os eletrônicos são triturados em câmaras seguras onde 100% do cobre, silício e ouro são purificados e reutilizados.
+                </li>
+                <li>
+                  <strong>Tratamento Químico Seguro:</strong> Ácidos e gases pesados são quimicamente neutralizados antes que possam atingir rios ou solo.
+                </li>
+                <li>
+                  <strong>Geração de Renda Limpa:</strong> O descarte direto em ecopontos específicos financia o salário de cooperados de reciclagem de resíduos complexos.
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SEÇÃO DE DASHBOARD DE IMPACTO E SIMULADOR (Mariana - US05) -->
+    <section id="dashboard-section" class="app-section">
+      <div class="container">
+        <div class="section-header">
+          <h2>5. Dashboard de Impacto Ecológico (IHD)</h2>
+          <p>Interaja com o simulador para traduzir o descarte de resíduos abstratos em economia real de água e mineração evitada.</p>
+        </div>
+
+        <div class="dashboard-grid">
+          
+          <!-- Simulador de Descarte Pessoal -->
+          <div class="simulator-box flex flex-col justify-between">
+            <div>
+              <h3>Simule sua Doação</h3>
+              <p>Escolha um eletrônico que você possui e a quantidade para calcular o benefício ambiental imediato do descarte correto:</p>
+              
+              <div class="sim-input-row">
+                <select id="sim-waste-select" aria-label="Selecione o tipo de lixo eletrônico para simular">
+                  <!-- Opções inseridas dinamicamente via JS -->
+                </select>
+                <input type="number" id="sim-quantity" min="1" max="100" value="1" aria-label="Quantidade de itens">
+              </div>
+            </div>
+
+            <div class="sim-results">
+              <h4 style="color: white; font-size: var(--text-sm); text-transform: uppercase; margin-bottom: 0.75rem; letter-spacing: 0.05em;">Impacto Ecológico Poupado</h4>
+              
+              <div class="sim-result-item">
+                <span style="font-size: var(--text-sm);">💧 Água Potável Salva:</span>
+                <span id="sim-val-water" class="sim-result-value">0 Litros</span>
+              </div>
+              <div class="sim-result-item">
+                <span style="font-size: var(--text-sm);">💨 Emissões de CO2 Evitadas:</span>
+                <span id="sim-val-co2" class="sim-result-value">0 kg</span>
+              </div>
+              <div class="sim-result-item">
+                <span style="font-size: var(--text-sm);">🛠️ Cobre e Metais Recuperados:</span>
+                <span id="sim-val-metal" class="sim-result-value">0 gramas</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Gráficos Históricos SVG da Cidade -->
+          <div class="chart-box">
+            <h3 style="font-size: var(--text-base); margin-bottom: 0.25rem;">Estatísticas da Comunidade</h3>
+            <p style="font-size: var(--text-xs); color: var(--slate-500); margin-bottom: 1rem;">Volume total mensal de lixo eletrônico reciclado nos ecopontos do bairro (em kg):</p>
+            
+            <div id="monthly-chart" style="flex: 1; display: flex; align-items: center; justify-content: center;">
+              <!-- SVG gerado dinamicamente por components.js -->
+            </div>
+          </div>
+          
+        </div>
+        
+        <!-- Métricas da Cidade Estilo IHD (Analogias Claras) -->
+        <div class="stats-card-group" style="margin-top: 2rem;">
+          <div class="stat-card">
+            <div class="flex justify-between items-center">
+              <span class="stat-label">ÁGUA PROTEGIDA</span>
+              <span class="stat-icon">💧</span>
+            </div>
+            <div class="stat-number">1.2M</div>
+            <p style="font-size: var(--text-xs); color: var(--slate-500); margin: 0;">Litros de lençol freático protegidos contra contaminação química este mês.</p>
+          </div>
+          
+          <div class="stat-card">
+            <div class="flex justify-between items-center">
+              <span class="stat-label">CARBONO EVITADO</span>
+              <span class="stat-icon">🌳</span>
+            </div>
+            <div class="stat-number">45.8t</div>
+            <p style="font-size: var(--text-xs); color: var(--slate-500); margin: 0;">Equivalente a plantar 320 árvores adultas para neutralizar os gases do lixo.</p>
+          </div>
+
+          <div class="stat-card">
+            <div class="flex justify-between items-center">
+              <span class="stat-label">COOPERADOS APOIADOS</span>
+              <span class="stat-icon">👥</span>
+            </div>
+            <div class="stat-number">42</div>
+            <p style="font-size: var(--text-xs); color: var(--slate-500); margin: 0;">Famílias de cooperados locais sustentadas pela triagem desse material nobre.</p>
+          </div>
+
+          <div class="stat-card">
+            <div class="flex justify-between items-center">
+              <span class="stat-label">METAL RECIRCULADO</span>
+              <span class="stat-icon">⛓️</span>
+            </div>
+            <div class="stat-number">850kg</div>
+            <p style="font-size: var(--text-xs); color: var(--slate-500); margin: 0;">Metais nobres que retornaram à indústria sem precisar de nova mineração.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SEÇÃO DE COMPARTILHAMENTO DE CONSCIENTIZAÇÃO (Mariana - US06) -->
+    <section id="share-section" class="app-section" style="background-color: var(--slate-100);">
+      <div class="container">
+        <div class="section-header">
+          <h2>6. Espalhe a Ideia (Conscientização)</h2>
+          <p>Ajude a educar sua família e amigos enviando dicas rápidas e diretas sobre reciclagem eletrônica para o WhatsApp.</p>
+        </div>
+
+        <div class="tips-grid">
+          <!-- Tip 1 -->
+          <div class="tip-card">
+            <p class="tip-text">Você sabia que uma única bateria de celular antiga jogada no lixo comum pode contaminar o lençol freático com metais pesados por gerações? Descarte no ecoponto!</p>
+            <div class="tip-share-actions">
+              <button class="btn btn-secondary btn-share" data-type="copy">📋 Copiar Dica</button>
+              <button class="btn btn-share-whatsapp btn-share" data-type="whatsapp">💬 WhatsApp</button>
+            </div>
+          </div>
+
+          <!-- Tip 2 -->
+          <div class="tip-card">
+            <p class="tip-text">Nunca amasse ou danifique pilhas e baterias de lítio antes de descartar. Elas podem pegar fogo no caminhão de coleta seletiva comum. Junte e leve ao ecoponto!</p>
+            <div class="tip-share-actions">
+              <button class="btn btn-secondary btn-share" data-type="copy">📋 Copiar Dica</button>
+              <button class="btn btn-share-whatsapp btn-share" data-type="whatsapp">💬 WhatsApp</button>
+            </div>
+          </div>
+
+          <!-- Tip 3 -->
+          <div class="tip-card">
+            <p class="tip-text">Cabos USB e carregadores velhos têm cobre puro no interior. Se descartados corretamente, 100% desse cobre é fundido e vira fios elétricos para novas moradias.</p>
+            <div class="tip-share-actions">
+              <button class="btn btn-secondary btn-share" data-type="copy">📋 Copiar Dica</button>
+              <button class="btn btn-share-whatsapp btn-share" data-type="whatsapp">💬 WhatsApp</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- RODAPÉ DA PÁGINA -->
+  <footer class="footer" role="contentinfo">
+    <div class="container footer-content">
+      <div>
+        <h3>Sobre a Plataforma</h3>
+        <p style="margin-bottom: 0.75rem;">
+          Este portal é parte de um projeto acadêmico interdisciplinar focado em validar estratégias de Interação Humano-Computador (IHC) e Interação Humano-Dados (IHD) aplicadas à preservação ambiental.
+        </p>
+        <p style="font-size: var(--text-xs); color: var(--slate-500);">
+          &copy; 2026 EcoLixo Eletrônico. Desenvolvido sob critérios de Acessibilidade WCAG e Princípios de Usabilidade Lean UX.
+        </p>
+      </div>
+      <div>
+        <h3>Rastreabilidade e Guias</h3>
+        <ul style="list-style: none; display: flex; flex-direction: column; gap: 0.5rem;">
+          <li><a href="Intro.md" style="color: var(--green-400);">📄 Contexto e Lean UX</a></li>
+          <li><a href="User_Stories.md" style="color: var(--green-400);">📄 Histórias de Usuário (SPEC)</a></li>
+          <li><a href="IHC_IHD.md" style="color: var(--green-400);">📄 Justificativas de Design IHC/IHD</a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+
+  <!-- IHC LINEAR DETAIL MODAL -->
+  <div id="detail-modal" class="detail-modal" role="dialog" aria-modal="true" aria-labelledby="detail-modal-title">
+    <div class="detail-content">
+      <button class="detail-close" aria-label="Fechar detalhes do resíduo">&times;</button>
+      <div id="detail-modal-body">
+        <!-- Preenchido via javascript quando um card do catálogo é clicado -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Leaflet Javascript Map Engine -->
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+  
+  <!-- Scripts de Lógica da Aplicação -->
+  <script src="js/components.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
